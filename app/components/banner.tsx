@@ -15,14 +15,16 @@ export default async function Banner() {
 
   return (
     <section
-      className={`relative overflow-hidden ${data.backgroundColor || "bg-emerald-800"} ${data.textColor || "text-white"}`}
+      className={`relative overflow-hidden ${
+        data.backgroundColor || "bg-emerald-900"
+      } ${data.textColor || "text-white"}`}
     >
       {/* Background Image */}
       {data.backgroundImage && (
         <div className="absolute inset-0 z-0">
           <Image
             src={urlFor(data.backgroundImage).url()}
-            alt="Banner background"
+            alt="Upcoming pilgrimage banner background"
             fill
             className="object-cover opacity-20"
             priority
@@ -35,17 +37,17 @@ export default async function Banner() {
           {/* Left Content */}
           <div className="flex-1 space-y-6 text-center lg:text-left max-w-xl">
             {data.subtitle && (
-              <div className="text-sm font-medium tracking-wide uppercase opacity-90">
+              <div className="inline-block rounded-full bg-white/15 px-4 py-1 text-sm font-medium tracking-wide uppercase opacity-95">
                 {data.subtitle}
               </div>
             )}
 
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-              {data.title || "Discover Premium Gemstones"}
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
+              {data.title || "Upcoming Umrah & Hajj Departures"}
             </h2>
 
             {data.description && (
-              <p className="text-lg sm:text-xl leading-relaxed opacity-90 max-w-lg">
+              <p className="text-base sm:text-lg leading-relaxed opacity-90 max-w-lg">
                 {data.description}
               </p>
             )}
@@ -53,8 +55,8 @@ export default async function Banner() {
             {data.buttonText && (
               <div className="pt-4">
                 <Link
-                  href={data.buttonLink || "/emerald"}
-                  className="inline-block bg-white text-emerald-800 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors duration-200 shadow-lg"
+                  href={data.buttonLink || "/umrah"}
+                  className="inline-block bg-white text-emerald-900 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors duration-200 shadow-lg"
                 >
                   {data.buttonText}
                 </Link>
@@ -64,29 +66,31 @@ export default async function Banner() {
 
           {/* Right Content - Images */}
           <div className="flex-1 relative flex justify-center lg:justify-end">
-            {/* Main Product/Person Image */}
+            {/* Main Featured Image (e.g. Kaaba / Mosque / Group) */}
             {data.productImage && (
               <div className="relative z-20">
                 <Image
-                  src={urlFor(data.productImage).width(300).height(300).url()}
-                  alt="Featured content"
-                  width={300}
-                  height={300}
-                  className="object-cover rounded-lg"
+                  src={urlFor(data.productImage).width(360).height(360).url()}
+                  alt={
+                    data.productImage?.alt || "Upcoming Umrah or Hajj package"
+                  }
+                  width={360}
+                  height={360}
+                  className="object-cover rounded-2xl shadow-2xl border-4 border-white/20"
                   priority
                 />
               </div>
             )}
 
-            {/* Decorative Element (Positioned absolutely) */}
+            {/* Decorative Badge / Emblem (e.g. "Departure: Dec 2026") */}
             {data.decorativeImage && (
-              <div className="absolute top-4 right-4 lg:top-8 lg:right-8 z-30 w-32 h-32 lg:w-40 lg:h-40">
+              <div className="absolute -top-4 -right-2 lg:top-0 lg:right-4 z-30 w-28 h-28 lg:w-36 lg:h-36">
                 <Image
                   src={urlFor(data.decorativeImage)
                     .width(200)
                     .height(200)
                     .url()}
-                  alt="Decorative element"
+                  alt={data.decorativeImage?.alt || "Departure badge"}
                   fill
                   className="object-contain drop-shadow-lg"
                 />
@@ -96,9 +100,9 @@ export default async function Banner() {
         </div>
       </div>
 
-      {/* Decorative Elements */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-white bg-opacity-5 rounded-full -translate-y-32 translate-x-32"></div>
-      <div className="absolute bottom-0 left-0 w-32 h-32 bg-white bg-opacity-5 rounded-full translate-y-16 -translate-x-16"></div>
+      {/* Decorative Circles */}
+      <div className="pointer-events-none absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-32 translate-x-32" />
+      <div className="pointer-events-none absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full translate-y-16 -translate-x-16" />
     </section>
   );
 }

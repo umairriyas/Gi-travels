@@ -1,9 +1,10 @@
-import { heroSection } from "./heroSection";
-// ...your other type imports
+import { heroSection } from './heroSection'
+import { banner } from './banner'
+import { packageType } from './package'
 
-export const schema = {
-  types: [
-    heroSection,
-    // ...your other types
-  ],
-};
+export const schemaTypes = [
+  heroSection,
+  banner,
+  packageType,
+  // ...any other existing schemas
+]
