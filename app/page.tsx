@@ -3,6 +3,8 @@ import Newest from "./components/newest";
 import Banner from "./components/banner";
 import Footer from "./components/footer";
 import FeaturedPackages from "./components/FeaturedPackages";
+import WhyChooseUs from "./components/WhyChooseUs";
+import FaqSection from "./components/FaqSection";
 
 // Location entity: homepage only. Every field below must be verifiable
 // against something shown on the site or confirmed by the client.
@@ -87,6 +89,9 @@ export default function Home() {
       <Hero />
       <Banner />
       <FeaturedPackages />
+      <WhyChooseUs />
+      <FaqSection />
+      <Footer />
     </div>
   );
 }

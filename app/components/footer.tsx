@@ -1,199 +1,256 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
-  Mail,
   Phone,
+  Mail,
   MapPin,
+  Clock,
+  Send,
+  CheckCircle2,
   Facebook,
   Instagram,
   Youtube,
 } from "lucide-react";
-import NewsletterForm from "./NewsletterForm";
+import logo from "../logo.jpeg";
 
-// Set these to the real profiles, or leave the array empty.
-// An icon linking to "#" is worse than no icon.
-const SOCIAL_LINKS: Array<{
-  label: string;
-  href: string;
-  Icon: any;
-  hover: string;
-}> = [
-  // { label: "Facebook", href: "https://facebook.com/...", Icon: Facebook, hover: "hover:bg-blue-600" },
-  // { label: "Instagram", href: "https://instagram.com/...", Icon: Instagram, hover: "hover:bg-pink-600" },
-  // { label: "YouTube", href: "https://youtube.com/...", Icon: Youtube, hover: "hover:bg-red-600" },
+const quickLinks = [
+  { name: "Home", href: "/" },
+  { name: "Umrah Packages", href: "/umrah" },
+  { name: "Hajj Packages", href: "/hajj" },
+  { name: "About Us", href: "/about" },
+  { name: "Contact Us", href: "/contact" },
 ];
 
-// Comment out any entry whose page does not exist yet.
-// Linking to a 404 is worse than linking to "#".
-const QUICK_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Collections", href: "/gems" },
-  { label: "About Us", href: "/about-us" },
-  { label: "Blog", href: "/blog" },
-  // { label: "Contact", href: "/contact" },
+const services = [
+  "Visa Processing",
+  "Air Ticket Booking",
+  "Makkah & Madinah Hotels",
+  "Ziyarat Tours",
+  "Religious Guidance",
+  "24/7 Group Assistance",
 ];
-
-// Lowercase to match the canonical category routes.
-// Pink Sapphire and Alexandrite removed: no such category exists in Sanity.
-const GEM_LINKS = [
-  { label: "Blue Sapphire", href: "/blue-sapphire" },
-  { label: "Yellow Sapphire", href: "/yellow-sapphire" },
-  { label: "White Sapphire", href: "/white-sapphire" },
-  { label: "Ruby", href: "/ruby" },
-  { label: "Emerald", href: "/emerald" },
-  { label: "Moonstone", href: "/moonstone" },
-];
-
-const POLICY_LINKS: Array<{ label: string; href: string }> = [
-  // { label: "Privacy Policy", href: "/privacy-policy" },
-  // { label: "Terms of Service", href: "/terms-of-service" },
-  // { label: "Shipping Policy", href: "/shipping-policy" },
-];
-
-const linkClass =
-  "text-gray-400 hover:text-blue-400 hover:pl-2 transition-all duration-300 inline-block";
-const socialClass =
-  "p-2 bg-slate-700 rounded-full transition-all transform hover:scale-110";
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    setSubscribed(true);
+    setEmail("");
+  };
 
   return (
-    <footer className="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-gray-300">
-      <div className="border-b border-slate-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+    <footer className="bg-gradient-to-b from-emerald-950 to-slate-950 text-slate-300">
+      {/* Top Newsletter & Brand Strip */}
+      <div className="border-b border-emerald-900/60">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             <div className="text-center md:text-left">
-              <h2 className="text-2xl font-bold text-white mb-2">
-                Stay Updated with RiyasGems
+              <h2 className="text-2xl font-bold text-white">
+                Stay Updated on Upcoming Hajj & Umrah Departures
               </h2>
-              <p className="text-gray-400">
-                Get exclusive offers and latest gemstone collections
+              <p className="mt-1 text-sm text-emerald-200/80">
+                Get notified when new group dates and limited-seat packages are
+                announced.
               </p>
             </div>
-            <NewsletterForm />
+
+            <div className="w-full md:w-auto">
+              {subscribed ? (
+                <div className="flex items-center gap-2 rounded-lg bg-emerald-900/60 px-4 py-3 text-sm font-medium text-emerald-200">
+                  <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+                  Thank you! You&apos;ll hear from us soon.
+                </div>
+              ) : (
+                <form onSubmit={handleSubscribe} className="flex gap-2">
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email address"
+                    className="w-full min-w-[240px] rounded-lg border border-emerald-800 bg-emerald-950/70 px-4 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-amber-400 focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-bold text-emerald-950 transition hover:bg-amber-300"
+                  >
+                    Subscribe
+                    <Send className="h-4 w-4" />
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+      {/* Main Footer Grid */}
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Column 1: Brand */}
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold text-white mb-4">RiyasGems</h2>
-            <p className="text-gray-400 leading-relaxed">
-              Natural gemstones with international certification. Your trusted
-              source for premium quality precious stones.
+            <Link href="/" className="inline-block rounded-lg bg-white p-2">
+              <Image
+                src={logo}
+                alt="G.I. Travels"
+                width={180}
+                height={70}
+                className="h-12 w-auto object-contain"
+              />
+            </Link>
+            <p className="text-sm leading-relaxed text-slate-400">
+              Your trusted Hajj &amp; Umrah travel partner from Sri Lanka. We
+              provide complete facilities, hotels near Haram in Makkah and
+              Masjid an-Nabawi in Madinah, and caring guidance from start to
+              finish.
             </p>
-
-            {SOCIAL_LINKS.length > 0 ? (
-              <div className="flex gap-4 pt-4">
-                {SOCIAL_LINKS.map((social) => (
-                  <Link
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className={socialClass + " " + social.hover}
-                  >
-                    <social.Icon size={20} aria-hidden="true" />
-                  </Link>
-                ))}
-              </div>
-            ) : null}
+            <p className="text-xs font-medium text-amber-300">
+              Experience Comfortable &amp; Quality Worship
+            </p>
           </div>
 
+          {/* Column 2: Quick Links */}
           <div>
-            <h2 className="text-lg font-semibold text-white mb-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
               Quick Links
-            </h2>
-            <ul className="space-y-3">
-              {QUICK_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
-                    {item.label}
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-slate-400 transition-colors hover:text-amber-300"
+                  >
+                    {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
+          {/* Column 3: Services */}
           <div>
-            <h2 className="text-lg font-semibold text-white mb-4">Our Gems</h2>
-            <ul className="space-y-3">
-              {GEM_LINKS.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className={linkClass}>
-                    {item.label}
-                  </Link>
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+              Our Services
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              {services.map((service) => (
+                <li key={service} className="flex items-center gap-2">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  {service}
                 </li>
               ))}
             </ul>
           </div>
 
+          {/* Column 4: Contact Info */}
           <div>
-            <h2 className="text-lg font-semibold text-white mb-4">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
               Contact Us
-            </h2>
-            <address className="not-italic">
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3 text-gray-400">
-                  <MapPin
-                    size={20}
-                    className="mt-1 flex-shrink-0"
-                    aria-hidden="true"
-                  />
-                  {/* Replace with the full Gintota street address. The meta
-                      description already claims Gintota; the site never shows it. */}
-                  <span>
-                    Galle, Sri Lanka
-                    <br />
-                    Coastal gem side of the Island
-                  </span>
-                </li>
-                <li className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors">
-                  <Phone
-                    size={20}
-                    className="flex-shrink-0"
-                    aria-hidden="true"
-                  />
-                  <Link href="tel:+94775621554">+94 77 562 1554</Link>
-                </li>
-                <li className="flex items-center gap-3 text-gray-400 hover:text-white transition-colors">
-                  <Mail
-                    size={20}
-                    className="flex-shrink-0"
-                    aria-hidden="true"
-                  />
-                  {/* Was info@rawgems.lk, a different domain from the rest of the site. */}
-                  <Link href="mailto:info@riyasgems.com">
-                    info@riyasgems.com
-                  </Link>
-                </li>
-              </ul>
-            </address>
+            </h3>
+            <ul className="mt-4 space-y-4 text-sm text-slate-400">
+              {/* CONFIRM phone number with client before publishing */}
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                <div>
+                  <p className="font-medium text-slate-200">Phone / WhatsApp</p>
+                  <a
+                    href="tel:+94 77 621 8703"
+                    className="transition-colors hover:text-amber-300"
+                  >
+                    +94 77 621 8703
+                  </a>
+                </div>
+              </li>
+
+              {/* CONFIRM email with client */}
+              <li className="flex items-start gap-3">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                <div>
+                  <p className="font-medium text-slate-200">Email</p>
+                  <a
+                    href="mailto:info@gitravels.lk"
+                    className="transition-colors hover:text-amber-300"
+                  >
+                    info@gitravels.lk
+                  </a>
+                </div>
+              </li>
+
+              {/* CONFIRM physical office address */}
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                <div>
+                  <p className="font-medium text-slate-200">Office</p>
+                  <p>Sri Lanka</p>
+                </div>
+              </li>
+
+              <li className="flex items-start gap-3">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                <div>
+                  <p className="font-medium text-slate-200">Office Hours</p>
+                  <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-slate-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-400 text-sm text-center md:text-left">
-              © {year} Riyas Gems. All rights reserved.
+      {/* Bottom Bar */}
+      <div className="border-t border-emerald-900/60">
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <p className="text-xs text-slate-500">
+              © {new Date().getFullYear()} G.I. Travels. All rights reserved.
             </p>
-            {POLICY_LINKS.length > 0 ? (
-              <div className="flex flex-wrap justify-center gap-6 text-sm">
-                {POLICY_LINKS.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="text-gray-400 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
+
+            <div className="flex items-center gap-4">
+              <Link
+                href="/privacy"
+                className="text-xs text-slate-500 hover:text-slate-300"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/terms"
+                className="text-xs text-slate-500 hover:text-slate-300"
+              >
+                Terms &amp; Conditions
+              </Link>
+
+              {/* Social placeholders — replace href="#" with real profiles */}
+              <div className="flex items-center gap-3 border-l border-slate-700 pl-4">
+                <a
+                  href="#"
+                  aria-label="Facebook"
+                  className="text-slate-400 transition hover:text-amber-300"
+                >
+                  <Facebook className="h-4 w-4" />
+                </a>
+                <a
+                  href="#"
+                  aria-label="Instagram"
+                  className="text-slate-400 transition hover:text-amber-300"
+                >
+                  <Instagram className="h-4 w-4" />
+                </a>
+                <a
+                  href="#"
+                  aria-label="YouTube"
+                  className="text-slate-400 transition hover:text-amber-300"
+                >
+                  <Youtube className="h-4 w-4" />
+                </a>
               </div>
-            ) : null}
+            </div>
           </div>
         </div>
       </div>
